@@ -98,7 +98,7 @@ PR 和各分支推送运行类型、Lint、格式检查及 Workers 构建预检�
 | 构建命令 | `pnpm install --frozen-lockfile && pnpm run cf:types && pnpm run check && pnpm run lint && pnpm run format:check && pnpm run build:cloudflare` |
 | 部署命令 | `pnpm exec wrangler deploy` |
 | 构建变量 `NODE_VERSION` | `26.11.1` |
-| 构建变量 `PNPM_VERSION` | `12.11.2`，与 `package.json` 的 `packageManager` 保持一致 |
+| 构建变量 `PNPM_VERSION` | `12.23.0`，与 `package.json` 的 `packageManager` 保持一致 |
 | 构建变量 `SKIP_DEPENDENCY_INSTALL` | `1`，由构建命令执行锁定依赖安装 |
 | 构建变量 `SITE_URL` | `https://blog.langliu.top` |
 
