@@ -28,12 +28,10 @@ export function getCategoryBySlug(
   slug: string,
   categories: PostCategory[],
 ): PostCategory | undefined {
-  const category = categories.find((category) => getCategorySlug(category) === slug)
+  const category = categories.find((item) => getCategorySlug(item) === slug)
   if (category) return category
   // 同时接受旧分类的原生小写路径，避免别名匹配到同名的新分类。
-  return LEGACY_CATEGORY_SLUGS.has(slug)
-    ? categories.find((category) => category.slug === slug)
-    : undefined
+  return LEGACY_CATEGORY_SLUGS.has(slug) ? categories.find((item) => item.slug === slug) : undefined
 }
 
 export function getCategoryByFilter(

@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "semi": false,
+  "singleQuote": true,
+  "jsxSingleQuote": true,
+  "sortImports": {
+    "newlinesBetween": false,
+    "customGroups": [{ "groupName": "astro", "elementNamePattern": ["astro:*"] }],
+    "groups": [
+      "builtin",
+      "astro",
+      "external",
+      ["internal", "subpath"],
+      ["parent", "sibling", "index"],
+      "style",
+      "unknown"
+    ]
+  },
+  "ignorePatterns": ["**/*.md", "**/*.mdx", "**/*.yml", "**/*.yaml"]
+}

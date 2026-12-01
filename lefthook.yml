@@ -2,10 +2,10 @@
 pre-commit:
   parallel: true
   jobs:
-    - name: biome
+    - name: oxfmt
       glob:
-        - '*.{js,ts,mjs,cjs,jsx,tsx,json,jsonc,css,astro}'
-      run: pnpm exec biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+        - '*.{js,ts,mjs,cjs,jsx,tsx,json,jsonc,css}'
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
 
 pre-push:

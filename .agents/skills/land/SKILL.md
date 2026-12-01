@@ -72,7 +72,7 @@ metadata:
   不加句号，正文每行不超过 72 字符。
   Git 提交和合并使用 `GIT_EDITOR=true` 并提供非交互消息。
   保留签名要求，不伪造作者或关闭签名来规避失败。
-- 不绕过 hooks。`lefthook.yml` 定义提交前 Biome 自动修正，以及推送前
+- 不绕过 hooks。`lefthook.yml` 定义提交前 oxfmt 自动格式化，以及推送前
   check、lint；若 hook 修改文件，检查其范围并重新验证。
   不假定 hooks 已安装，必要验证由上述命令和 CI 保证。
 

@@ -15,7 +15,7 @@
 
 - `@/` 映射到 `src/`；Astro 内置模块使用 `astro:` 前缀
 - 导入顺序：Astro 内置 → 第三方库 → `@/` 本地模块 → 相对路径
-- Biome 规范：无分号、单引号、2 空格缩进、打印宽度 100
+- oxfmt 规范：无分号、单引号、2 空格缩进、打印宽度 100
 - 注释使用简洁中文，代码使用英文命名
 
 ### TypeScript 与命名
@@ -59,6 +59,6 @@ EmDash 字段定义在 `seed/seed.json`。发布日期使用原生 `publishedAt`
 - 生产部署必须获得用户针对当次改动的明确授权，再通过 Cloudflare 工作流手动触发；不得沿用此前任务的部署授权，也不得将实现、修复、检查通过或提交代码视为部署授权
 - 推送代码、修改生产后台设置或生产数据库同样需要针对当次操作的明确授权；代码修改请求不包含这些操作
 - 检查前运行 `pnpm run cf:types`
-- 使用 `pnpm install --frozen-lockfile`；Lefthook 在提交前运行 Biome，推送前运行检查和 Lint
+- 使用 `pnpm install --frozen-lockfile`；Lefthook 在提交前运行 oxfmt 格式化，推送前运行检查和 Lint
 - 提交格式：`<type>: <subject>`；主题使用祈使句、不超过 50 字符、不加句号，正文每行不超过 72 字符
 - 常用 type：`feat`、`fix`、`docs`、`style`、`refactor`、`perf`、`test`、`chore`、`ci`、`revert`

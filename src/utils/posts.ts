@@ -64,7 +64,7 @@ export async function getPublishedPosts(): Promise<PostEntry[]> {
     cursor = result.nextCursor
   } while (cursor)
   assertUniquePostSlugs(posts)
-  return posts.sort(
+  return posts.toSorted(
     (first, second) => second.data.publishedAt.getTime() - first.data.publishedAt.getTime(),
   )
 }
@@ -104,7 +104,7 @@ export function getSortedTagStats(posts: PostEntry[]): Array<[string, number]> {
     }
   }
 
-  return [...tagStats.entries()].sort((left, right) => {
+  return [...tagStats.entries()].toSorted((left, right) => {
     if (right[1] !== left[1]) {
       return right[1] - left[1]
     }
@@ -145,7 +145,7 @@ export function getRelatedPosts(posts: PostEntry[], current: PostEntry, limit = 
       return { post, score }
     })
     .filter((item) => item.score > 0)
-    .sort((left, right) => {
+    .toSorted((left, right) => {
       if (right.score !== left.score) {
         return right.score - left.score
       }
@@ -168,7 +168,7 @@ export function getSortedCategoryStats(
     else categoryStats.set(category.slug, [category, 1])
   }
 
-  return [...categoryStats.values()].sort(
+  return [...categoryStats.values()].toSorted(
     (left, right) => right[1] - left[1] || left[0].label.localeCompare(right[0].label, 'zh-CN'),
   )
 }
