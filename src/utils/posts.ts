@@ -1,5 +1,5 @@
 import { z } from 'astro/zod'
-import { getEmDashCollection, getEmDashEntry } from 'emdash'
+import { getEmDashCollection, getEmDashEntry, type CollectionFilter } from 'emdash'
 import { getContentText } from '@/utils/portableText'
 import { postCoverSchema } from '@/utils/postCover'
 import type { PostEntry } from '@/utils/types/Post'
@@ -25,7 +25,7 @@ const postSchema = z.object({
   updatedAt: z.date(),
   terms: z.object({
     category: z.array(z.object({ label: z.string(), slug: z.string() })).optional(),
-    tag: z.array(z.object({ label: z.string() })).optional(),
+    tag: z.array(z.object({ label: z.string(), slug: z.string() })).optional(),
   }),
   cover: postCoverSchema,
   content: z.array(z.object({ _type: z.string(), _key: z.string() }).loose()),
@@ -35,14 +35,19 @@ function normalizePost(entry: { id: string; data: unknown }): PostEntry {
   const data = postSchema.parse(entry.data)
   return {
     id: entry.id,
-    body: getContentText(data.content),
-    readingText: getContentText(data.content, false),
+    get body() {
+      return getContentText(data.content)
+    },
+    get readingText() {
+      return getContentText(data.content, false)
+    },
     data: {
       ...data,
       publishedAt: data.publishedAt ?? data.createdAt,
       hasPublicationDate: data.publishedAt !== null,
       category: data.terms.category?.[0] ?? { label: '其他', slug: 'others' },
       tags: data.terms.tag?.map((term) => term.label) ?? [],
+      tagSlugs: data.terms.tag?.map((term) => term.slug) ?? [],
       cover: data.cover?.src,
       seo: data.seo ?? undefined,
     },
@@ -69,10 +74,58 @@ export async function getPublishedPosts(): Promise<PostEntry[]> {
   )
 }
 
-export async function getPostBySlug(slug: string): Promise<PostEntry | undefined> {
-  const { entry, error } = await getEmDashEntry('posts', slug)
+export async function getRecentPosts(limit: number, filter: CollectionFilter = {}) {
+  const result = await getEmDashCollection('posts', {
+    orderBy: { published_at: 'desc' },
+    ...filter,
+    status: 'published',
+    limit,
+  })
+  if (result.error) throw result.error
+  return result.entries.map(normalizePost)
+}
+
+export async function getPostBySlug(slug: string) {
+  const { entry, error, isPreview } = await getEmDashEntry('posts', slug)
   if (error) throw error
-  return entry ? normalizePost(entry) : undefined
+  return entry
+    ? { post: normalizePost(entry), edit: entry.edit, rawContent: entry.data.content, isPreview }
+    : undefined
+}
+
+export async function getPostRecommendations(post: PostEntry) {
+  const limit = 3
+  const candidateLimit = 12
+  const date = post.data.publishedAt.toISOString()
+  const getNeighbor = async (direction: 'asc' | 'desc') => {
+    const comparison = direction === 'asc' ? 'gt' : 'lt'
+    const orderBy = { published_at: direction }
+    const [sameDate] = await getRecentPosts(1, {
+      orderBy,
+      where: { published_at: date, id: { [comparison]: post.data.id } },
+    })
+    if (sameDate) return sameDate
+    const [neighbor] = await getRecentPosts(1, {
+      orderBy,
+      where: { published_at: { [comparison]: date } },
+    })
+    return neighbor
+  }
+
+  const [adjacent, categoryPosts, taggedPosts] = await Promise.all([
+    post.data.hasPublicationDate
+      ? Promise.all([getNeighbor('asc'), getNeighbor('desc')]).then(([newer, older]) => ({
+          newer,
+          older,
+        }))
+      : getPublishedPosts().then((posts) => getAdjacentPosts(posts, post)),
+    getRecentPosts(candidateLimit, { where: { category: post.data.category.slug } }),
+    post.data.tagSlugs.length > 0
+      ? getRecentPosts(candidateLimit, { where: { tag: post.data.tagSlugs } })
+      : [],
+  ])
+  const candidates = new Map([...categoryPosts, ...taggedPosts].map((entry) => [entry.id, entry]))
+  return { ...adjacent, relatedPosts: getRelatedPosts([...candidates.values()], post, limit) }
 }
 
 export function getPostSlug(post: PostEntry): string {
@@ -113,7 +166,7 @@ export function getSortedTagStats(posts: PostEntry[]): Array<[string, number]> {
   })
 }
 
-export function getAdjacentPosts(
+function getAdjacentPosts(
   posts: PostEntry[],
   current: PostEntry,
 ): {
@@ -132,7 +185,7 @@ export function getAdjacentPosts(
   }
 }
 
-export function getRelatedPosts(posts: PostEntry[], current: PostEntry, limit = 3): PostEntry[] {
+function getRelatedPosts(posts: PostEntry[], current: PostEntry, limit = 3): PostEntry[] {
   const currentTags = new Set(getPostTags(current))
 
   return posts

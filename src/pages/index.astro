@@ -8,9 +8,9 @@ import presentation from '@/data/presentation'
 import projects from '@/data/projects'
 import Layout from '@/layouts/Layout.astro'
 import convertAsteriskToStrongTag from '@/utils/convertAsteriskToStrongTag'
-import { getPublishedPosts } from '@/utils/posts'
+import { getRecentPosts } from '@/utils/posts'
 
-const posts = await getPublishedPosts()
+const posts = await getRecentPosts(2)
 ---
 
 <Layout>
@@ -52,7 +52,7 @@ const posts = await getPublishedPosts()
       <section class='grid grid-cols-1 gap-4 md:grid-cols-2'>
         {
           posts.length !== 0 &&
-            posts.slice(0, 2).map((post) => <PostCard post={post} />)
+            posts.map((post) => <PostCard post={post} />)
         }
       </section>
     </article>

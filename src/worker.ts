@@ -1,6 +1,6 @@
-import handler, { createScheduledHandler } from '@emdash-cms/cloudflare/worker'
-
-export default {
-  ...handler,
-  scheduled: createScheduledHandler(),
-} satisfies ExportedHandler
+export {
+  EmDashWorker as default,
+  EmDashRoom,
+  EmDashRoomSite,
+  PluginBridge,
+} from '@emdash-cms/cloudflare/worker'

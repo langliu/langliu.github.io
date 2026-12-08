@@ -20,6 +20,7 @@ export type PostEntry = {
     updatedAt: Date
     category: PostCategory
     tags: string[]
+    tagSlugs: string[]
     cover?: string
     seo?: ContentSeo
     content: PortableTextBlock[]
