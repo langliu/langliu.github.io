@@ -65,7 +65,7 @@ pnpm exec cf deploy --prebuilt --dry-run
 
 ## Cloudflare 部署
 
-正式域名为 `https://liulang.si`，已在 `cloudflare.config.ts` 配置自定义域名和运行时地址。配置在 `cloudflare.config.ts`：Worker `langliu-blog`、D1 `langliu-blog`、R2 `langliu-blog-media`，一分钟一次的定时任务负责 EmDash 调度。未启用沙箱插件运行器。
+正式域名为 `https://liulang.si`，已在 `cloudflare.config.ts` 配置自定义域名和运行时地址：Worker `langliu-blog`、D1 `langliu-blog`、KV `SESSION`（会话存储）、R2 `langliu-blog-media`，一分钟一次的定时任务负责 EmDash 调度。未启用沙箱插件运行器。
 
 首次部署先使用 Cloudflare CLI 登录，并确保账号已开通 R2。Cloudflare CLI 可按绑定配置创建缺失资源；如使用现有资源，在配置中填写对应 D1 ID，并确认 R2 桶名。
 
