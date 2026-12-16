@@ -9,5 +9,9 @@ const start = node.listItem === 'number' && node.start !== 1 ? node.start : unde
 ---
 
 <Tag start={start}>
-  {node.items.map((item) => <li><PostContent value={item.content} /></li>)}
+  {node.items.map((item) => (
+    <li>
+      <PostContent value={item.content} />
+    </li>
+  ))}
 </Tag>

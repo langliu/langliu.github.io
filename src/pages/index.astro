@@ -2,8 +2,8 @@
 import { Image } from 'astro:assets'
 import PostCard from '@/components/PostCard.astro'
 import ProjectCard from '@/components/ProjectCard.astro'
-import SocialLinks from '@/components/SocialLinks.astro'
 import Link from '@/components/shared/Link.astro'
+import SocialLinks from '@/components/SocialLinks.astro'
 import presentation from '@/data/presentation'
 import projects from '@/data/projects'
 import Layout from '@/layouts/Layout.astro'
@@ -16,22 +16,18 @@ const posts = await getRecentPosts(2)
 <Layout>
   <main class='flex flex-col gap-4 md:gap-12'>
     <article class='flex flex-col gap-8 md:flex-row-reverse md:justify-end md:gap-12'>
-      {
-        presentation.profile && (
-          <Image
-            src={presentation.profile}
-            class='w-1/4 self-center rounded-full'
-            alt='刘浪的个人头像'
-            width='200'
-            height='200'
-          />
-        )
-      }
+      {presentation.profile && (
+        <Image
+          src={presentation.profile}
+          class='w-1/4 self-center rounded-full'
+          alt='刘浪的个人头像'
+          width='200'
+          height='200'
+        />
+      )}
 
       <div class='flex flex-col gap-8'>
-        <h1
-          class='w-max bg-linear-to-r from-orange-400 to-purple-500 bg-clip-text text-4xl font-bold text-transparent'
-        >
+        <h1 class='w-max bg-linear-to-r from-orange-400 to-purple-500 bg-clip-text text-4xl font-bold text-transparent'>
           {presentation.title}
         </h1>
 
@@ -50,10 +46,7 @@ const posts = await getRecentPosts(2)
       {posts.length === 0 && <p class='text-neutral-400'>暂无文章，稍后再来看看。</p>}
 
       <section class='grid grid-cols-1 gap-4 md:grid-cols-2'>
-        {
-          posts.length !== 0 &&
-            posts.map((post) => <PostCard post={post} />)
-        }
+        {posts.length !== 0 && posts.map((post) => <PostCard post={post} />)}
       </section>
     </article>
 

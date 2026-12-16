@@ -1,5 +1,4 @@
 ---
-
 import type { PostBlockProps, PostHeadingBlock } from '@/utils/types/Post'
 
 type Props = PostBlockProps
@@ -18,4 +17,6 @@ const Tag = TAG_BY_STYLE[style as keyof typeof TAG_BY_STYLE] ?? 'p'
 const id = (node as PostHeadingBlock).headingId
 ---
 
-<Tag id={id}><slot /></Tag>
+<Tag id={id}>
+  <slot />
+</Tag>

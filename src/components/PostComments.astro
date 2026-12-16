@@ -21,7 +21,7 @@ const isClosed = closedAfterDays > 0 && Date.now() > closesAt.getTime()
       threaded
       locale='zh-CN'
       labels={{
-        heading: (count) => count ? `${count} 条评论` : '暂无评论，欢迎分享你的想法',
+        heading: (count) => (count ? `${count} 条评论` : '暂无评论，欢迎分享你的想法'),
         member: '站点成员',
       }}
     />

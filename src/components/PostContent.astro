@@ -9,4 +9,7 @@ type Props = PostContentProps
 const { value } = Astro.props
 ---
 
-<PortableText value={value} components={{ block: PostBlock, type: { code: PostCode, postList: PostList } }} />
+<PortableText
+  value={value}
+  components={{ block: PostBlock, type: { code: PostCode, postList: PostList } }}
+/>

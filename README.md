@@ -58,25 +58,25 @@ pnpm run lint
 pnpm run format:check
 pnpm run build
 pnpm run build:cloudflare
-pnpm exec wrangler deploy --dry-run
+pnpm exec cf deploy --prebuilt --dry-run
 ```
 
-`pnpm run build` 生成 Node 生产服务，启动命令为 `HOST=127.0.0.1 PORT=4322 node dist/server/entry.mjs`。构建目录只保留最后一种部署目标。
+`pnpm run build` 生成 Node 生产服务，启动命令为 `HOST=127.0.0.1 PORT=4322 node dist/server/entry.mjs`。Workers 构建输出到 `.cloudflare/output/`，预检和部署使用 `--prebuilt` 读取本次构建产物。
 
 ## Cloudflare 部署
 
-正式域名为 `https://blog.langliu.top`，已在 `wrangler.jsonc` 配置自定义域名和运行时地址。配置在 `wrangler.jsonc`：Worker `langliu-blog`、D1 `langliu-blog`、R2 `langliu-blog-media`，一分钟一次的定时任务负责 EmDash 调度。未启用沙箱插件运行器。
+正式域名为 `https://liulang.si`，已在 `cloudflare.config.ts` 配置自定义域名和运行时地址。配置在 `cloudflare.config.ts`：Worker `langliu-blog`、D1 `langliu-blog`、R2 `langliu-blog-media`，一分钟一次的定时任务负责 EmDash 调度。未启用沙箱插件运行器。
 
-首次部署先使用 Wrangler 登录，并确保账号已开通 R2。Wrangler 可按绑定配置创建缺失资源；如使用现有资源，在配置中填写对应 D1 ID，并确认 R2 桶名。
+首次部署先使用 Cloudflare CLI 登录，并确保账号已开通 R2。Cloudflare CLI 可按绑定配置创建缺失资源；如使用现有资源，在配置中填写对应 D1 ID，并确认 R2 桶名。
 
-当前 Workers 产物约 19.6 MiB（未压缩），低于 [官方 64 MiB 限制](https://developers.cloudflare.com/workers/platform/limits/#worker-size)。本地 D1 / R2 已验证全部文章路由及媒体响应。线上实测当前实时 CMS 的部分请求超过 Workers Free 的 10 ms CPU 上限，触发 503 和 `exceededCpu`；正式运行需使用 Workers Paid，或先调整为静态前台架构。套餐费用参见 [官方价格说明](https://developers.cloudflare.com/workers/platform/pricing/)。
+Workers 产物大小见部署预检输出。本地 D1 / R2 已验证全部文章路由及媒体响应。线上实测当前实时 CMS 的部分请求超过 Workers Free 的 10 ms CPU 上限，触发 503 和 `exceededCpu`；正式运行需使用 Workers Paid，或先调整为静态前台架构。套餐费用参见 [官方价格说明](https://developers.cloudflare.com/workers/platform/pricing/)。
 
 ```sh
-pnpm exec wrangler login
+pnpm exec cf auth login
 pnpm run deploy
 ```
 
-部署会绑定 `https://blog.langliu.top`，并提供 `https://langliu-blog.<账号子域>.workers.dev`。构建前将 `.env.example` 复制为 `.env`，使用 `SITE_URL=https://blog.langliu.top` 固定 canonical、RSS 和 sitemap 地址。后台安全地址需直接使用最终 HTTPS 域名，通行密钥与域名绑定。
+部署会绑定 `https://liulang.si`，并提供 `https://langliu-blog.<账号子域>.workers.dev`。构建前将 `.env.example` 复制为 `.env`，使用 `SITE_URL=https://liulang.si` 固定 canonical、RSS 和 sitemap 地址。后台安全地址需直接使用最终 HTTPS 域名，通行密钥与域名绑定。
 
 首次部署后，由站点所有者立即完成 `/_emdash/admin` 初始化和通行密钥注册。生产数据库独立于本地 SQLite，部署代码不会上传本地账号或文章。首次后台运行会初始化数据库和种子集合字段。
 
@@ -96,13 +96,13 @@ PR 和各分支推送运行类型、Lint、格式检查及 Workers 构建预检�
 | 根目录 | `/` |
 | 生产分支 | `main` |
 | 构建命令 | `pnpm install --frozen-lockfile && pnpm run cf:types && pnpm run check && pnpm run lint && pnpm run format:check && pnpm run build:cloudflare` |
-| 部署命令 | `pnpm exec wrangler deploy` |
+| 部署命令 | `pnpm exec cf deploy --prebuilt` |
 | 构建变量 `NODE_VERSION` | `26.11.1` |
-| 构建变量 `PNPM_VERSION` | `12.23.0`，与 `package.json` 的 `packageManager` 保持一致 |
+| 构建变量 `PNPM_VERSION` | `12.29.0`，与 `package.json` 的 `packageManager` 保持一致 |
 | 构建变量 `SKIP_DEPENDENCY_INSTALL` | `1`，由构建命令执行锁定依赖安装 |
-| 构建变量 `SITE_URL` | `https://blog.langliu.top` |
+| 构建变量 `SITE_URL` | `https://liulang.si` |
 
-首次连接需要 Cloudflare 的 GitHub 集成具有该仓库权限，并选择具有对应 Workers、D1、R2、KV 和路由权限的部署令牌。构建变量与运行时变量分开配置；正式运行时地址已写入 `wrangler.jsonc`。暂时关闭非生产分支构建，待配置独立测试数据库和媒体存储后再开启预览。
+首次连接需要 Cloudflare 的 GitHub 集成具有该仓库权限，并选择具有对应 Workers、D1、R2、KV 和路由权限的部署令牌。构建变量与运行时变量分开配置；正式运行时地址已写入 `cloudflare.config.ts`。暂时关闭非生产分支构建，待配置独立测试数据库和媒体存储后再开启预览。
 
 Workers Builds 只更新应用代码和静态资源，不运行生产内容导入。EmDash 后台发布的文章和图片继续保存在 D1 / R2，不需要触发代码部署。GitHub Actions 部署工作流通过手动触发更新生产。
 

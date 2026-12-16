@@ -58,7 +58,7 @@ metadata:
   pnpm run lint
   pnpm run format:check
   pnpm run build:cloudflare
-  pnpm exec wrangler deploy --dry-run
+  pnpm exec cf deploy --prebuilt --dry-run
   ```
 
   应用、依赖、配置或文章变更运行完整组；纯技能或说明文档变更可先做

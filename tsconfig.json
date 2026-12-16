@@ -10,6 +10,12 @@
     "moduleResolution": "bundler",
     "target": "ESNext"
   },
-  "include": [".astro/types.d.ts", "astro.config.mjs", "src/**/*", "worker-configuration.d.ts"],
+  "include": [
+    ".astro/types.d.ts",
+    "astro.config.mjs",
+    "cloudflare.config.ts",
+    "src/**/*",
+    ".cloudflare/types/index.d.ts"
+  ],
   "exclude": ["dist", ".worktrees", "worktrees", "public", "node_modules"]
 }

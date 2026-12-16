@@ -39,34 +39,73 @@ const matches = hasSearch
       <p class='text-neutral-400'>输入关键词，查找文章标题、摘要与正文，也可以按分类和标签筛选。</p>
     </div>
     <form action='/search' method='get' class='flex flex-col gap-4' role='search'>
-      <label for='search-query' class='sr-only'>搜索本站</label>
+      <label for='search-query' class='sr-only'>
+        搜索本站
+      </label>
       <div class='flex gap-3'>
-        <input id='search-query' name='q' type='search' value={query} maxlength='200'
-          placeholder='搜索文章…' class='min-w-0 flex-1 rounded-md border border-neutral-700 bg-neutral-900 px-4 py-3' />
-        <button type='submit' aria-label='搜索文章' class='rounded-md bg-orange-400 px-5 py-3 text-neutral-950'>搜索</button>
+        <input
+          id='search-query'
+          name='q'
+          type='search'
+          value={query}
+          maxlength='200'
+          placeholder='搜索文章…'
+          class='min-w-0 flex-1 rounded-md border border-neutral-700 bg-neutral-900 px-4 py-3'
+        />
+        <button
+          type='submit'
+          aria-label='搜索文章'
+          class='rounded-md bg-orange-400 px-5 py-3 text-neutral-950'
+        >
+          搜索
+        </button>
       </div>
       <div class='flex flex-wrap gap-3'>
         <label class='flex items-center gap-2'>
           分类
-          <select name='category' aria-label='按分类筛选' class='rounded-md border border-neutral-700 bg-neutral-900 px-3 py-2'>
+          <select
+            name='category'
+            aria-label='按分类筛选'
+            class='rounded-md border border-neutral-700 bg-neutral-900 px-3 py-2'
+          >
             <option value=''>全部分类</option>
-            {categories.map((value) => <option value={value.slug} selected={category?.slug === value.slug}>{value.label}</option>)}
+            {categories.map((value) => (
+              <option value={value.slug} selected={category?.slug === value.slug}>
+                {value.label}
+              </option>
+            ))}
           </select>
         </label>
         <label class='flex items-center gap-2'>
           标签
-          <select name='tag' aria-label='按标签筛选' class='rounded-md border border-neutral-700 bg-neutral-900 px-3 py-2'>
+          <select
+            name='tag'
+            aria-label='按标签筛选'
+            class='rounded-md border border-neutral-700 bg-neutral-900 px-3 py-2'
+          >
             <option value=''>全部标签</option>
-            {tags.map(([value]) => <option value={value} selected={tag === value}>{value}</option>)}
+            {tags.map(([value]) => (
+              <option value={value} selected={tag === value}>
+                {value}
+              </option>
+            ))}
           </select>
         </label>
-        {hasSearch && <a href='/search' class='self-center text-neutral-400 underline'>清空筛选</a>}
+        {hasSearch && (
+          <a href='/search' class='self-center text-neutral-400 underline'>
+            清空筛选
+          </a>
+        )}
       </div>
     </form>
     {hasSearch && (
       <section aria-label='搜索结果' class='flex flex-col gap-4'>
-        <p role='status'>{matches.length ? `找到 ${matches.length} 篇文章` : '没有找到匹配的文章'}</p>
-        {matches.map((post) => <PostListItem post={post} />)}
+        <p role='status'>
+          {matches.length ? `找到 ${matches.length} 篇文章` : '没有找到匹配的文章'}
+        </p>
+        {matches.map((post) => (
+          <PostListItem post={post} />
+        ))}
       </section>
     )}
   </main>

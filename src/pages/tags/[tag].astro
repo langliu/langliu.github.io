@@ -12,7 +12,9 @@ if (posts.length === 0) return Astro.rewrite('/404')
   <main class='flex flex-col gap-12'>
     <div class='flex flex-col gap-4'>
       <div class='flex items-center gap-2 text-sm text-neutral-500'>
-        <a href='/tags' class='hover:text-neutral-300'>标签</a>
+        <a href='/tags' class='hover:text-neutral-300'>
+          标签
+        </a>
         <span>/</span>
         <span class='text-neutral-100'>{tag}</span>
       </div>
@@ -21,7 +23,9 @@ if (posts.length === 0) return Astro.rewrite('/404')
     </div>
 
     <article class='flex flex-col gap-4'>
-      {posts.map((post) => <PostListItem post={post} />)}
+      {posts.map((post) => (
+        <PostListItem post={post} />
+      ))}
     </article>
 
     <div class='flex justify-center'>

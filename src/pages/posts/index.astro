@@ -11,9 +11,9 @@ const posts = await getPublishedPosts()
     <h1 class='text-2xl text-neutral-100'>文章</h1>
 
     <article class='flex flex-col gap-4'>
-      {
-        posts.map((post) => <PostListItem post={post} />)
-      }
+      {posts.map((post) => (
+        <PostListItem post={post} />
+      ))}
     </article>
   </main>
 </Layout>

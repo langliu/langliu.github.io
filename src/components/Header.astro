@@ -46,30 +46,31 @@ const navItems = [
   </a>
 
   <nav aria-label='主导航'>
-    <ul role='list' class='flex flex-row flex-wrap items-center gap-x-3 gap-y-2 text-sm sm:text-base'>
-      {
-        navItems.map((item, index) => (
-          <>
-            {index > 0 && (
-              <li class='text-neutral-600' aria-hidden='true'>
-                /
-              </li>
-            )}
-            <li>
-              <a
-                href={item.href}
-                class:list={{
-                  'hover:text-neutral-100': true,
-                  'text-neutral-100': item.active,
-                }}
-                aria-current={item.active ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
+    <ul
+      role='list'
+      class='flex flex-row flex-wrap items-center gap-x-3 gap-y-2 text-sm sm:text-base'
+    >
+      {navItems.map((item, index) => (
+        <>
+          {index > 0 && (
+            <li class='text-neutral-600' aria-hidden='true'>
+              /
             </li>
-          </>
-        ))
-      }
+          )}
+          <li>
+            <a
+              href={item.href}
+              class:list={{
+                'hover:text-neutral-100': true,
+                'text-neutral-100': item.active,
+              }}
+              aria-current={item.active ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        </>
+      ))}
     </ul>
   </nav>
 </header>

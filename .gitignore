@@ -30,6 +30,7 @@ lefthook-local.yml
 # EmDash 本地数据库、上传文件及生成类型
 .emdash/
 .wrangler/
+.cloudflare/
 emdash-env.d.ts
 worker-configuration.d.ts
 .dev.vars*
